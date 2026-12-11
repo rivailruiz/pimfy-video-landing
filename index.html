@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pimfy Video · Vídeo de catálogo com IA a partir da foto do produto</title>
+<meta name="description" content="Envie a foto do produto, escolha a pose e receba um vídeo de catálogo em Full HD, vertical ou horizontal, em cerca de 5 minutos. Sem estúdio, sem diária, sem edição.">
+<!-- Fora dos buscadores enquanto os preços são provisórios: apague a linha abaixo quando estiverem confirmados -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#09090b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Pimfy Video · Seu catálogo em movimento">
+<meta property="og:description" content="Da foto do produto ao vídeo de catálogo em Full HD, em cerca de 5 minutos.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+    <symbol id="i-check-c" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#ff5a00"/><path d="M7 12.4l3.2 3.2L17 8.8" stroke="#09090b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x-c" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#f4f4f5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.1"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.9 4.5 7.3 4.5c2 0 3.4 1.1 4.7 2.8 1.3-1.7 2.7-2.8 4.7-2.8 3.4 0 5.7 3.3 4.5 6.7-1.7 4.7-9.2 9.3-9.2 9.3Z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5c-5 0-9 3.5-9 7.9 0 2.4 1.2 4.6 3.2 6l-.7 3.1 3.4-1.7c1 .3 2 .4 3.1.4 5 0 9-3.5 9-7.8s-4-7.9-9-7.9Z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 3.2 2.9 10.3c-.8.3-.8 1.5.1 1.7l7.3 2 2 7.3c.2.9 1.4.9 1.7.1l7.1-18.5c.2-.5-.3-1-.7-.7Z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Zm5.5 13.4c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.2Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<header class="nav" id="topo">
+  <div class="wrap nav__in">
+    <a href="#topo" class="logo" aria-label="Pimfy Video, voltar ao topo"><b>pimfy</b><i>.</i><span>video</span></a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#poses">Poses</a>
+      <a href="#formatos">Formatos</a>
+      <a href="#planos">Planos</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="nav__cta">
+      <!-- Endereço do app: troque aqui quando o domínio definitivo estiver no ar -->
+      <a class="btn btn--ghost btn--sm" href="https://pimfy-video.189-127-164-105.sslip.io/" data-app>Entrar</a>
+      <a class="btn btn--primary btn--sm" href="https://wa.me/5521980002336" data-wa="Olá! Quero testar o Pimfy Video." target="_blank" rel="noopener">Testar agora</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="chip rise"><span class="chip__dot"></span>Novo · Pimfy Video</p>
+        <h1 class="h1 rise d1">Seu catálogo<br><em>em movimento.</em></h1>
+        <p class="hero__tags rise d2">Foto · Pose · Vídeo</p>
+        <p class="lead hero__lead rise d3">Envie a foto do produto, escolha a pose e receba um vídeo de catálogo com o caimento, a cor e a estampa da peça. Sem estúdio, sem diária, sem edição.</p>
+        <div class="actions rise d4">
+          <a class="btn btn--primary" href="https://wa.me/5521980002336" data-wa="Olá! Quero gerar meu primeiro vídeo com o Pimfy Video." target="_blank" rel="noopener">Gerar meu primeiro vídeo <svg class="arrow"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="#exemplos"><svg><use href="#i-play"/></svg> Ver exemplos</a>
+        </div>
+        <ul class="hero__proof caps rise d5">
+          <li>Pronto em cerca de 5 min</li>
+          <li>Full HD</li>
+          <li>Vertical ou horizontal</li>
+        </ul>
+      </div>
+
+      <div class="stage rise d3" aria-label="Exemplos de vídeos gerados com o Pimfy Video">
+        <figure class="vcard vcard--main">
+          <video src="media/caramel__vertical.mp4" poster="media/caramel__vertical.jpg" muted loop playsinline autoplay preload="auto" data-progress aria-label="Vídeo gerado: regata caramelo e jeans, pose lateral"></video>
+          <span class="pill">Gerado com Pimfy</span>
+          <div class="vcard__bar"><i></i></div>
+        </figure>
+        <figure class="vcard vcard--side">
+          <video src="media/tricot-stripes__w-shift-03.mp4" poster="media/tricot-stripes__w-shift-03.jpg" muted loop playsinline autoplay preload="auto" aria-label="Vídeo gerado: vestido de tricô listrado, pose troca de peso"></video>
+        </figure>
+        <div class="status rise d6" aria-hidden="true">
+          <span class="status__ico"><svg><use href="#i-check"/></svg></span>
+          <span><b>Vídeo pronto</b><span class="caps">1080 × 1920 · 5 s</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MÉTRICAS ============ -->
+  <section class="metrics" aria-label="Pimfy Video em números">
+    <div class="wrap metrics__grid">
+      <div class="metric reveal"><strong class="num">~5<small> min</small></strong><span>para gerar cada vídeo, a partir de uma foto</span></div>
+      <div class="metric reveal d1"><strong class="num">1080p</strong><span>Full HD, vertical ou horizontal</span></div>
+      <div class="metric reveal d2"><strong class="num">6</strong><span>opções da primeira imagem para você aprovar</span></div>
+      <div class="metric reveal d3"><strong class="num">0</strong><span>diárias de estúdio, modelo ou edição</span></div>
+    </div>
+  </section>
+
+  <!-- ============ SAÍDAS ============ -->
+  <section class="sec sec--alt" id="exemplos">
+    <div class="wrap head">
+      <p class="eyebrow reveal" aria-label="Pimfy outputs"><b>pimfy</b><i>.</i><span>outputs</span></p>
+      <h2 class="h2 reveal d1">Uma coleção inteira,<br>em movimento.</h2>
+      <p class="lead reveal d2">A mesma direção visual em cada peça. Vestidos, conjuntos, macacões e acessórios, prontos para a vitrine.</p>
+    </div>
+    <div class="marquee reveal d2" aria-label="Vídeos gerados com o Pimfy Video">
+      <div class="marquee__track" data-marquee>
+        <figure class="clip"><video muted loop playsinline preload="none" poster="media/pregas-red__w-side-05.jpg" data-src="media/pregas-red__w-side-05.mp4" aria-label="Vestido vermelho, pose lateral"></video><figcaption class="pill">Lateral</figcaption></figure>
+        <figure class="clip"><video muted loop playsinline preload="none" poster="media/balone-print__look-02.jpg" data-src="media/balone-print__look-02.mp4" aria-label="Conjunto estampado, pose de frente"></video><figcaption class="pill">De frente</figcaption></figure>
+        <figure class="clip"><video muted loop playsinline preload="none" poster="media/tricot-stripes__look-02.jpg" data-src="media/tricot-stripes__look-02.mp4" aria-label="Vestido listrado, pose de frente"></video><figcaption class="pill">De frente</figcaption></figure>
+        <figure class="clip"><video muted loop playsinline preload="none" poster="media/ciana-pants__w-side-05.jpg" data-src="media/ciana-pants__w-side-05.mp4" aria-label="Conjunto floral, pose lateral"></video><figcaption class="pill">Lateral</figcaption></figure>
+        <figure class="clip"><video muted loop playsinline preload="none" poster="media/jumpsuit-black__w-side-05.jpg" data-src="media/jumpsuit-black__w-side-05.mp4" aria-label="Macacão preto, pose lateral"></video><figcaption class="pill">Lateral</figcaption></figure>
+        <figure class="clip"><video muted loop playsinline preload="none" poster="media/nesgas-white__w-shift-03.jpg" data-src="media/nesgas-white__w-shift-03.mp4" aria-label="Vestido branco, pose troca de peso"></video><figcaption class="pill">Troca de peso</figcaption></figure>
+        <figure class="clip"><video muted loop playsinline preload="none" poster="media/mangabeira-bag__look-02.jpg" data-src="media/mangabeira-bag__look-02.mp4" aria-label="Vestido estampado com bolsa, pose de frente"></video><figcaption class="pill">Com bolsa</figcaption></figure>
+        <figure class="clip"><video muted loop playsinline preload="none" poster="media/balone-print__w-side-05.jpg" data-src="media/balone-print__w-side-05.mp4" aria-label="Conjunto estampado, pose lateral"></video><figcaption class="pill">Lateral</figcaption></figure>
+        <figure class="clip"><video muted loop playsinline preload="none" poster="media/pregas-red__m-shift-01.jpg" data-src="media/pregas-red__m-shift-01.mp4" aria-label="Vestido vermelho, pose postura firme"></video><figcaption class="pill">Postura firme</figcaption></figure>
+        <figure class="clip"><video muted loop playsinline preload="none" poster="media/nesgas-white__look-02.jpg" data-src="media/nesgas-white__look-02.mp4" aria-label="Vestido branco, pose de frente"></video><figcaption class="pill">De frente</figcaption></figure>
+      </div>
+    </div>
+    <div class="wrap marquee__foot">
+      <p class="caps">Cor · Modelagem · Estampa · Textura · Caimento</p>
+      <a class="btn btn--ghost btn--sm" href="#como-funciona">Ver como funciona <svg class="arrow"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 1: FOTO ============ -->
+  <section class="sec" id="como-funciona">
+    <div class="wrap split">
+      <div class="split__copy">
+        <p class="eyebrow reveal" aria-label="Pimfy still"><b>pimfy</b><i>.</i><span>still</span></p>
+        <h2 class="h2 reveal d1">Comece pela foto.</h2>
+        <p class="lead reveal d2">Use a foto que você já tem no e-commerce. Sem prompt, sem briefing, sem roteiro. Se você já produz com o Pimfy, escolha uma imagem que já gerou.</p>
+        <ul class="checks">
+          <li class="reveal d2"><svg><use href="#i-check-c"/></svg>De frente e de corpo inteiro</li>
+          <li class="reveal d3"><svg><use href="#i-check-c"/></svg>Boa luz e uma pessoa só</li>
+          <li class="reveal d4"><svg><use href="#i-check-c"/></svg>Foto de detalhe da estampa, se quiser</li>
+        </ul>
+      </div>
+      <div class="split__visual reveal d2">
+        <div class="mock">
+          <div class="panel" aria-label="Exemplo da tela de criação do vídeo">
+            <div class="panel__title"><b>Novo vídeo</b><span class="pill pill--line">Passo 1 de 3</span></div>
+            <div class="slot">
+              <div class="slot__thumb"><img src="media/pregas-red__look-02.jpg" alt="" loading="lazy"></div>
+              <div class="slot__txt"><b>Frente, corpo inteiro</b><small>Obrigatória · foto enviada</small></div>
+              <span class="slot__ok"><svg><use href="#i-check"/></svg></span>
+            </div>
+            <div class="slot">
+              <div class="slot__thumb slot__thumb--empty"><svg><use href="#i-plus"/></svg></div>
+              <div class="slot__txt"><b>Detalhe da estampa</b><small>Opcional</small></div>
+            </div>
+            <div class="row"><span>Inclui item na mão (bolsa etc.)</span><i class="toggle"></i></div>
+            <div class="row"><span>Pose</span><b>Lateral · 5 s</b></div>
+            <div class="row"><span>Formato</span><span class="seg"><i class="on">Vertical</i><i>Horizontal</i></span></div>
+            <span class="btn btn--dark btn--block">Criar opções</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 2: POSE ============ -->
+  <section class="sec sec--alt" id="poses">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow reveal" aria-label="Pimfy poses"><b>pimfy</b><i>.</i><span>poses</span></p>
+        <h2 class="h2 reveal d1">Escolha o movimento.</h2>
+        <p class="lead reveal d2">Poses de catálogo, testadas para mostrar caimento, volume e detalhe. A modelo veste a sua peça e repete o movimento, em velocidade real.</p>
+      </div>
+      <div class="poses">
+        <article class="pose reveal">
+          <div class="pose__media"><video muted loop playsinline preload="none" poster="media/pregas-red__look-02.jpg" data-src="media/pregas-red__look-02.mp4" aria-label="Pose de frente"></video></div>
+          <div class="pose__meta"><b>De frente</b><span>5 S</span></div>
+        </article>
+        <article class="pose reveal d1">
+          <div class="pose__media"><video muted loop playsinline preload="none" poster="media/pregas-red__w-side-05.jpg" data-src="media/pregas-red__w-side-05.mp4" aria-label="Pose lateral"></video></div>
+          <div class="pose__meta"><b>Lateral</b><span>5 S</span></div>
+        </article>
+        <article class="pose reveal d2">
+          <div class="pose__media"><video muted loop playsinline preload="none" poster="media/pregas-red__w-shift-03.jpg" data-src="media/pregas-red__w-shift-03.mp4" aria-label="Pose troca de peso"></video></div>
+          <div class="pose__meta"><b>Troca de peso</b><span>4 S</span></div>
+        </article>
+        <article class="pose reveal d3">
+          <div class="pose__media"><video muted loop playsinline preload="none" poster="media/pregas-red__m-shift-01.jpg" data-src="media/pregas-red__m-shift-01.mp4" aria-label="Pose postura firme"></video></div>
+          <div class="pose__meta"><b>Postura firme</b><span>4 S</span></div>
+        </article>
+        <article class="pose reveal d4">
+          <div class="pose__media"><video muted loop playsinline preload="none" poster="media/pregas-red__w-side-04.jpg" data-src="media/pregas-red__w-side-04.mp4" aria-label="Pose mãos no quadril"></video><span class="pill">Mãos livres</span></div>
+          <div class="pose__meta"><b>Mãos no quadril</b><span>4 S</span></div>
+        </article>
+        <article class="pose reveal d5">
+          <div class="pose__media"><video muted loop playsinline preload="none" poster="media/pregas-red__w-shift-02.jpg" data-src="media/pregas-red__w-shift-02.mp4" aria-label="Pose mão no corpo"></video><span class="pill">Mãos livres</span></div>
+          <div class="pose__meta"><b>Mão no corpo</b><span>4 S</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 3: APROVAÇÃO (demo) ============ -->
+  <section class="sec" id="aprovacao">
+    <div class="wrap split split--rev">
+      <div class="split__visual reveal d1">
+        <div class="picker" data-picker>
+          <div class="picker__top">
+            <span class="caps">Escolha a primeira imagem</span>
+            <span class="pill pill--line">Experimente</span>
+          </div>
+          <div class="picker__stage">
+            <div class="picker__grid" role="radiogroup" aria-label="Seis opções da primeira imagem">
+              <button class="cand" role="radio" aria-checked="false" data-video="media/pregas-red__look-02.mp4"><img src="media/pregas-red__look-02.jpg" alt="Opção 1" loading="lazy"><span class="cand__n">1</span><span class="cand__ok"><svg><use href="#i-check"/></svg></span></button>
+              <button class="cand" role="radio" aria-checked="true" data-video="media/pregas-red__w-side-05.mp4"><img src="media/pregas-red__w-side-05.jpg" alt="Opção 2" loading="lazy"><span class="cand__n">2</span><span class="cand__ok"><svg><use href="#i-check"/></svg></span></button>
+              <button class="cand" role="radio" aria-checked="false" data-video="media/pregas-red__w-shift-03.mp4"><img src="media/pregas-red__w-shift-03.jpg" alt="Opção 3" loading="lazy"><span class="cand__n">3</span><span class="cand__ok"><svg><use href="#i-check"/></svg></span></button>
+              <button class="cand" role="radio" aria-checked="false" data-video="media/pregas-red__m-shift-01.mp4"><img src="media/pregas-red__m-shift-01.jpg" alt="Opção 4" loading="lazy"><span class="cand__n">4</span><span class="cand__ok"><svg><use href="#i-check"/></svg></span></button>
+              <button class="cand" role="radio" aria-checked="false" data-video="media/pregas-red__w-side-04.mp4"><img src="media/pregas-red__w-side-04.jpg" alt="Opção 5" loading="lazy"><span class="cand__n">5</span><span class="cand__ok"><svg><use href="#i-check"/></svg></span></button>
+              <button class="cand" role="radio" aria-checked="false" data-video="media/pregas-red__w-shift-02.mp4"><img src="media/pregas-red__w-shift-02.jpg" alt="Opção 6" loading="lazy"><span class="cand__n">6</span><span class="cand__ok"><svg><use href="#i-check"/></svg></span></button>
+            </div>
+            <div class="picker__result" aria-live="polite">
+              <div class="picker__progress"><p>Gerando o vídeo…</p><small>Na vida real, cerca de 5 min</small><div class="bar"><i></i></div></div>
+              <div class="picker__video"><video muted loop playsinline preload="none" aria-label="Vídeo gerado a partir da opção escolhida"></video><span class="pill">Pronto</span></div>
+            </div>
+          </div>
+          <p class="picker__hint"><svg><use href="#i-info"/></svg>Confira mãos e braços, e se a roupa está igual à foto.</p>
+          <div class="picker__cta">
+            <button class="btn btn--dark btn--block" data-generate>Gerar vídeo <svg class="arrow"><use href="#i-arrow"/></svg></button>
+            <small data-note>Sem custo extra: o crédito já foi reservado.</small>
+          </div>
+        </div>
+      </div>
+      <div class="split__copy">
+        <p class="eyebrow reveal" aria-label="Pimfy approve"><b>pimfy</b><i>.</i><span>approve</span></p>
+        <h2 class="h2 reveal d1">Aprove antes<br>de gerar.</h2>
+        <p class="lead reveal d2">O Pimfy cria 6 opções da primeira imagem em cerca de 1 minuto. Você escolhe a que ficou com o caimento certo e só então o vídeo é gerado.</p>
+        <ul class="checks">
+          <li class="reveal d2"><svg><use href="#i-check-c"/></svg>Você decide antes, não depois da edição</li>
+          <li class="reveal d3"><svg><use href="#i-check-c"/></svg>Se a geração falhar, o crédito volta</li>
+          <li class="reveal d4"><svg><use href="#i-check-c"/></svg>Pode sair da tela: o vídeo aparece pronto na galeria</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 4: FORMATOS ============ -->
+  <section class="sec sec--alt" id="formatos">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow reveal" aria-label="Pimfy formats"><b>pimfy</b><i>.</i><span>formats</span></p>
+        <h2 class="h2 reveal d1">Receba em Full HD.</h2>
+        <p class="lead reveal d2">O mesmo produto no formato de cada canal. Vertical para redes sociais. Horizontal para site e marketplace, com o look no centro e espaço livre para a sua oferta.</p>
+      </div>
+      <div class="formats">
+        <figure class="fcard fcard--v reveal">
+          <div class="fcard__media">
+            <video muted loop playsinline preload="none" poster="media/ciana-pants__w-side-05.jpg" data-src="media/ciana-pants__w-side-05.mp4" aria-label="Vídeo vertical gerado"></video>
+            <span class="pill">9:16</span>
+          </div>
+          <figcaption><b>1080 × 1920</b><span class="caps">Reels · TikTok · Stories</span></figcaption>
+        </figure>
+        <figure class="fcard fcard--h reveal d1">
+          <div class="fcard__media fcard__media--banner" style="--side: rgb(232 229 224)">
+            <video muted loop playsinline preload="none" poster="media/ciana__horizontal.jpg" data-src="media/ciana__horizontal.mp4" aria-label="Vídeo horizontal gerado"></video>
+            <div class="banner" aria-hidden="true">
+              <div class="banner__l"><span class="caps">Nova coleção</span><strong>Verão 26</strong><span class="banner__cta">Ver coleção <svg class="arrow"><use href="#i-arrow"/></svg></span></div>
+              <div class="banner__r"><span class="banner__logo">suamarca</span><span class="caps">Exemplo de banner</span></div>
+            </div>
+            <span class="pill">16:9</span>
+          </div>
+          <figcaption><b>1920 × 1080</b><span class="caps">Site · Banner · Marketplace · Anúncios</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CANAIS ============ -->
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__copy">
+        <p class="eyebrow reveal" aria-label="Pimfy channels"><b>pimfy</b><i>.</i><span>channels</span></p>
+        <h2 class="h2 reveal d1">Um vídeo para<br>cada vitrine.</h2>
+        <p class="lead reveal d2">Vídeo mostra o que a foto não mostra: como a peça veste e se movimenta. Leve isso para todos os pontos de venda.</p>
+        <ul class="list">
+          <li class="reveal d2"><svg><use href="#i-bag"/></svg><div><b>Página de produto</b><span>Na galeria, ao lado das fotos, onde o cliente decide.</span></div></li>
+          <li class="reveal d3"><svg><use href="#i-phone"/></svg><div><b>Reels, TikTok e stories</b><span>Vertical, pronto para postar e impulsionar.</span></div></li>
+          <li class="reveal d4"><svg><use href="#i-store"/></svg><div><b>Marketplace e anúncios</b><span>Horizontal para banner, vitrine e mídia paga.</span></div></li>
+        </ul>
+      </div>
+      <div class="split__visual reveal d2">
+        <div class="scene" aria-hidden="true">
+          <div class="browser">
+            <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">suamarca.com.br/macacao-de-alca</span></div>
+            <div class="pdp">
+              <div class="pdp__media">
+                <video muted loop playsinline preload="none" poster="media/jumpsuit-black__w-side-05.jpg" data-src="media/jumpsuit-black__w-side-05.mp4"></video>
+                <span class="pill">Vídeo</span>
+              </div>
+              <div class="pdp__info">
+                <span class="caps">Coleção verão</span>
+                <h4>Macacão de alça</h4>
+                <div class="pdp__price"><b>R$ 459,00</b><small>ou 6x de R$ 76,50</small></div>
+                <div class="sizes"><i>PP</i><i>P</i><i class="on">M</i><i>G</i></div>
+                <div class="pdp__buy">Adicionar à sacola</div>
+                <div class="pdp__lines"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="phone">
+            <div class="phone__screen">
+              <video muted loop playsinline preload="none" poster="media/balone-print__w-side-05.jpg" data-src="media/balone-print__w-side-05.mp4"></video>
+              <span class="phone__notch"></span>
+              <div class="phone__ui">
+                <span class="top">Reels</span>
+                <div class="phone__side">
+                  <span><svg><use href="#i-heart"/></svg>12,4 mil</span>
+                  <span><svg><use href="#i-chat"/></svg>318</span>
+                  <span><svg><use href="#i-send"/></svg></span>
+                </div>
+                <div class="phone__cap">
+                  <b>suamarca</b>
+                  <p>Nova coleção chegou. Qual é a sua?</p>
+                  <span class="phone__shop"><svg width="12" height="12"><use href="#i-bag"/></svg>Ver produto</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPARATIVO ============ -->
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow reveal" aria-label="Pimfy compare"><b>pimfy</b><i>.</i><span>compare</span></p>
+        <h2 class="h2 reveal d1">A IA muda a produção.<br>Não o produto.</h2>
+        <p class="lead reveal d2">Cor, modelagem, estampa e detalhes da peça são preservados. O que muda é o tempo, o custo e a escala.</p>
+      </div>
+      <div class="compare">
+        <div class="ccard reveal">
+          <div class="ccard__head"><h3 class="h3">Produção tradicional</h3></div>
+          <dl>
+            <div><dt>Ponto de partida</dt><dd><svg><use href="#i-x-c"/></svg>Estúdio, modelo, equipe e edição</dd></div>
+            <div><dt>Tempo</dt><dd><svg><use href="#i-x-c"/></svg>Dias até o vídeo publicado</dd></div>
+            <div><dt>Outra pose</dt><dd><svg><use href="#i-x-c"/></svg>Nova diária de produção</dd></div>
+            <div><dt>Aprovação</dt><dd><svg><use href="#i-x-c"/></svg>Só depois da edição</dd></div>
+            <div><dt>Coleção inteira</dt><dd><svg><use href="#i-x-c"/></svg>Limitada pela agenda do estúdio</dd></div>
+          </dl>
+        </div>
+        <div class="ccard ccard--pimfy reveal d1">
+          <div class="ccard__head"><h3 class="h3">Pimfy Video</h3><span class="pill pill--dark">Recomendado</span></div>
+          <dl>
+            <div><dt>Ponto de partida</dt><dd><svg><use href="#i-check-c"/></svg>Uma foto do produto</dd></div>
+            <div><dt>Tempo</dt><dd><svg><use href="#i-check-c"/></svg>Cerca de 5 minutos por vídeo</dd></div>
+            <div><dt>Outra pose</dt><dd><svg><use href="#i-check-c"/></svg>Mais um clique</dd></div>
+            <div><dt>Aprovação</dt><dd><svg><use href="#i-check-c"/></svg>Antes de gerar, pela primeira imagem</dd></div>
+            <div><dt>Coleção inteira</dt><dd><svg><use href="#i-check-c"/></svg>Em lote, com a mesma direção visual</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PLANOS ============ -->
+  <!-- PREÇOS PROVISÓRIOS: valores de referência, confirmar com o time comercial antes de publicar -->
+  <section class="sec" id="planos">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow reveal" aria-label="Pimfy pricing"><b>pimfy</b><i>.</i><span>pricing</span></p>
+        <h2 class="h2 reveal d1">Mais vídeo. Sem<br>multiplicar a produção.</h2>
+        <p class="lead reveal d2">Uma assinatura fixa para colocar o catálogo em movimento ao longo do mês. Escolha pelo seu volume.</p>
+      </div>
+      <div class="plans">
+        <article class="plan reveal">
+          <div class="plan__top"><h3 class="h3">Cápsula</h3></div>
+          <p class="plan__price"><span class="num">R$ 1.990</span><small>/mês</small></p>
+          <dl>
+            <div><dt>Vídeos por mês</dt><dd>60</dd></div>
+            <div><dt>Custo médio por vídeo</dt><dd>R$ 33,17</dd></div>
+            <div><dt>Usuários</dt><dd>3</dd></div>
+            <div><dt>Formatos</dt><dd>Vertical e horizontal</dd></div>
+          </dl>
+          <a class="btn btn--ghost btn--block" href="https://wa.me/5521980002336" data-wa="Olá! Quero contratar o plano Cápsula do Pimfy Video." target="_blank" rel="noopener">Começar com o Cápsula</a>
+        </article>
+        <article class="plan plan--hot reveal d1">
+          <div class="plan__top"><h3 class="h3">Coleção</h3><span class="pill pill--dark">Mais escolhido</span></div>
+          <p class="plan__price"><span class="num">R$ 3.490</span><small>/mês</small></p>
+          <dl>
+            <div><dt>Vídeos por mês</dt><dd>120</dd></div>
+            <div><dt>Custo médio por vídeo</dt><dd>R$ 29,08</dd></div>
+            <div><dt>Usuários</dt><dd>5</dd></div>
+            <div><dt>Formatos</dt><dd>Vertical e horizontal</dd></div>
+          </dl>
+          <a class="btn btn--primary btn--block" href="https://wa.me/5521980002336" data-wa="Olá! Quero contratar o plano Coleção do Pimfy Video." target="_blank" rel="noopener">Começar com o Coleção <svg class="arrow"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="plan reveal d2">
+          <div class="plan__top"><h3 class="h3">Temporada</h3></div>
+          <p class="plan__price"><span class="num">R$ 6.990</span><small>/mês</small></p>
+          <dl>
+            <div><dt>Vídeos por mês</dt><dd>300</dd></div>
+            <div><dt>Custo médio por vídeo</dt><dd>R$ 23,30</dd></div>
+            <div><dt>Usuários</dt><dd>10</dd></div>
+            <div><dt>Formatos</dt><dd>Vertical e horizontal</dd></div>
+          </dl>
+          <a class="btn btn--ghost btn--block" href="https://wa.me/5521980002336" data-wa="Olá! Quero contratar o plano Temporada do Pimfy Video." target="_blank" rel="noopener">Começar com o Temporada</a>
+        </article>
+      </div>
+      <div class="plans__foot">
+        <p class="caps">Contrato de 12 meses · cobrança mensal</p>
+        <a href="https://pimfy.app/" target="_blank" rel="noopener">Já produz imagens com o Pimfy? Some o vídeo ao seu plano ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DÚVIDAS ============ -->
+  <section class="sec sec--alt" id="duvidas">
+    <div class="wrap faq">
+      <div class="faq__aside">
+        <p class="eyebrow reveal" aria-label="Pimfy FAQ"><b>pimfy</b><i>.</i><span>faq</span></p>
+        <h2 class="h2 reveal d1">Perguntas<br>frequentes.</h2>
+        <p class="lead reveal d2">Não achou o que procurava? Fale com a gente, respondemos rápido.</p>
+        <a class="btn btn--dark reveal d3" href="https://wa.me/5521980002336" data-wa="Olá! Tenho uma dúvida sobre o Pimfy Video." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> Chamar no WhatsApp</a>
+      </div>
+      <div class="faq__list reveal d1">
+        <details class="qa" open>
+          <summary>Preciso de uma foto profissional?</summary>
+          <p>Não precisa de estúdio. A foto deve ser de frente, de corpo inteiro, com boa luz e uma pessoa só. A foto que você já usa no e-commerce costuma bastar.</p>
+        </details>
+        <details class="qa">
+          <summary>A roupa fica igual à foto?</summary>
+          <p>Cor, modelagem, estampa e detalhes da peça são preservados. E você aprova a primeira imagem antes de o vídeo ser gerado, conferindo mãos, braços e a roupa.</p>
+        </details>
+        <details class="qa">
+          <summary>Quanto tempo leva?</summary>
+          <p>As 6 opções da primeira imagem ficam prontas em cerca de 1 minuto. Depois da sua escolha, o vídeo leva cerca de 5 minutos. Você pode sair da tela: ele aparece pronto na galeria.</p>
+        </details>
+        <details class="qa">
+          <summary>Quais são o formato e a duração do vídeo?</summary>
+          <p>Full HD, vertical (1080 × 1920) ou horizontal (1920 × 1080), com 4 a 5 segundos, conforme a pose escolhida. O vídeo vem sem áudio, pronto para receber a trilha da sua marca.</p>
+        </details>
+        <details class="qa">
+          <summary>Funciona com bolsa e acessórios?</summary>
+          <p>Sim. Marque que o produto inclui algo segurado na mão e o Pimfy mostra só as poses que funcionam com ele.</p>
+        </details>
+        <details class="qa">
+          <summary>E se o resultado não ficar bom?</summary>
+          <p>Você escolhe a primeira imagem antes de gerar, então o vídeo já parte de uma opção aprovada. Se a geração falhar ou a foto não servir, o crédito volta para a sua conta.</p>
+        </details>
+        <details class="qa">
+          <summary>Dá para gerar a coleção inteira de uma vez?</summary>
+          <p>Sim. Envie os produtos em lote, escolha as poses e acompanhe tudo numa página da coleção, com o seu time.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTATO ============ -->
+  <section class="sec sec--dark" id="contato">
+    <div class="wrap contact">
+      <div>
+        <p class="eyebrow reveal" aria-label="Pimfy keep in touch"><b>pimfy</b><i>.</i><span>keepintouch</span></p>
+        <h2 class="h2 reveal d1">Comece por<br>uma coleção.</h2>
+        <ol class="steps">
+          <li class="reveal d1">Envie as fotos dos produtos.</li>
+          <li class="reveal d2">Escolha as poses da coleção.</li>
+          <li class="reveal d3">Validamos os primeiros vídeos com o seu time.</li>
+        </ol>
+        <div class="actions reveal d3">
+          <a class="btn btn--primary" href="mailto:hello@pimfy.app?subject=Pimfy%20Video">hello@pimfy.app <svg class="arrow"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--dark-ghost" href="https://wa.me/5521980002336" data-wa="Olá! Quero começar uma coleção com o Pimfy Video." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> WhatsApp +55 21 98000-2336</a>
+        </div>
+      </div>
+      <figure class="contact__media reveal d2">
+        <video muted loop playsinline preload="none" poster="media/pregas-red__w-side-05.jpg" data-src="media/pregas-red__w-side-05.mp4" aria-label="Vídeo gerado com o Pimfy Video: vestido vermelho, pose lateral"></video>
+        <span class="pill">Gerado com Pimfy</span>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <a href="#topo" class="logo" aria-label="Pimfy Video, voltar ao topo"><b>pimfy</b><i>.</i><span>video</span></a>
+    <p class="caps">© 2026 Pimfy · hello@pimfy.app</p>
+    <div class="foot__links">
+      <a href="https://pimfy.app/" target="_blank" rel="noopener">Pimfy imagens ↗</a>
+      <a class="btn btn--ghost btn--sm" href="https://pimfy-video.189-127-164-105.sslip.io/" data-app>Entrar</a>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar" data-mbar>
+  <a class="btn btn--primary btn--block" href="https://wa.me/5521980002336" data-wa="Olá! Quero gerar meu primeiro vídeo com o Pimfy Video." target="_blank" rel="noopener">Gerar meu primeiro vídeo <svg class="arrow"><use href="#i-arrow"/></svg></a>
+</div>
+
+<script src="main.js" defer></script>
+</body>
+</html>
