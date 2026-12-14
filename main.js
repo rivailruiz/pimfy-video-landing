@@ -9,6 +9,20 @@
     a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.wa)}`;
   });
 
+  /* Analytics (GA4): cliques nos CTAs. O gtag vem do <head>; sem ele, não faz nada */
+  const gaEvent = (name, params) => { if (typeof window.gtag === 'function') window.gtag('event', name, params); };
+  const where = (el) => (el.closest('section[id], header, footer, [data-mbar]') || {}).id
+    || (el.closest('header') ? 'topo' : el.closest('footer') ? 'rodape' : el.closest('[data-mbar]') ? 'barra_celular' : '');
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-wa], [data-app], [data-generate], a[href^="#"]');
+    if (!el) return;
+    const label = el.textContent.trim().replace(/\s+/g, ' ');
+    if (el.matches('[data-wa]')) gaEvent('whatsapp_click', { cta: label, secao: where(el) });
+    else if (el.matches('[data-app]')) gaEvent('app_login_click', { secao: where(el) });
+    else if (el.matches('[data-generate]')) gaEvent('demo_generate', {});
+    else gaEvent('nav_click', { destino: el.getAttribute('href') });
+  });
+
   /* Faixa de vídeos: duplica os itens para o loop não ter emenda */
   const track = document.querySelector('[data-marquee]');
   if (track && !reduce) {
